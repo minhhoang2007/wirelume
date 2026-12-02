@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WireLume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fira+Code:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Source+Code+Pro:wght@400;500&family=Roboto+Mono:wght@400;500&family=Red+Hat+Mono:wght@400;500&family=Martian+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/vendor/codemirror.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <button class="ibtn" id="toggleSide" title="Show or hide the file list">
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9 4.5v15"/></svg>
+  </button>
+  <div class="crumbs" id="crumbs"></div>
+  <div class="grow"></div>
+  <button class="search" id="openPalette" title="Go to file">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+    <span>Go to file</span><kbd data-key="palette"></kbd>
+  </button>
+  <div class="grow"></div>
+  <button class="ibtn" id="copyBtn" title="Copy code">
+    <svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>
+  </button>
+  <button class="ibtn" id="helpBtn" title="Guide and shortcuts">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2.1-2.4 3.6M12 16.6v.2"/></svg>
+  </button>
+  <button class="ibtn" id="settingsBtn" title="Settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+  <button id="runBtn" class="run" title="Simulate">
+    <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>Simulate<kbd data-key="run"></kbd>
+  </button>
+</header>
+
+<div class="work" id="work">
+  <aside class="side" id="side">
+    <div class="side-head">
+      <span class="ws-name" id="wsName" title=""></span>
+      <div class="grow"></div>
+      <button class="ibtn sm" id="newFileBtn" title="New file"><svg viewBox="0 0 24 24"><path d="M14 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8L14 3.5z"/><path d="M14 3.5V8h4.5M12 11v6M9 14h6"/></svg></button>
+      <button class="ibtn sm" id="newDirBtn" title="New folder"><svg viewBox="0 0 24 24"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path d="M12 11v5M9.5 13.5h5"/></svg></button>
+      <button class="ibtn sm" id="refreshBtn" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4.5V11h-6.5"/></svg></button>
+    </div>
+    <div class="tree" id="tree" tabindex="0"></div>
+    <div class="side-foot">
+      <button class="linkish" id="changeWs">Change folder</button>
+      <button class="linkish" id="revealWs">Show in Finder</button>
+    </div>
+  </aside>
+  <div class="sgrip" id="sgrip"></div>
+
+  <section class="center" id="center">
+    <div class="upper" id="upper">
+      <div class="edcol">
+        <div class="ftabs" id="ftabs"></div>
+        <div id="editor"></div>
+        <div class="empty-ed" id="emptyEd" hidden>
+          <p class="big">No file open</p>
+          <p>Create one with <kbd data-key="newFile"></kbd>, or open one of the examples in the explorer.</p>
+          <button class="btn" id="emptyNew">New file</button>
+        </div>
+      </div>
+      <div class="vgrip" id="vgrip"></div>
+      <div class="lab" id="lab">
+        <div class="ltabs" id="ltabs">
+          <button class="ltab" data-tab="inputs">Inputs</button>
+          <button class="ltab" data-tab="table">Truth table</button>
+          <button class="ltab" data-tab="wave">Waveform</button>
+          <button class="ltab" data-tab="circuit">Circuit</button>
+          <div class="grow"></div>
+          <button class="ibtn sm" id="expandLab" title="Make this panel wider"><svg viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg></button>
+        </div>
+        <div class="lbody">
+          <section class="lpane" id="pane-inputs"></section>
+          <section class="lpane" id="pane-table"></section>
+          <section class="lpane" id="pane-wave">
+            <div class="wtools">
+              <span class="hint" id="waveHint"></span>
+              <div class="grow"></div>
+              <button class="mini" id="wZoomOut" title="Zoom out">−</button>
+              <button class="mini" id="wFit" title="Fit everything">Fit</button>
+              <button class="mini" id="wZoomIn" title="Zoom in">+</button>
+            </div>
+            <div class="wbox" id="wbox"><canvas id="wcanvas"></canvas></div>
+          </section>
+          <section class="lpane" id="pane-circuit">
+            <div class="wtools">
+              <div class="seg" id="levelSeg">
+                <button data-level="rtl" title="Word-level blocks: adders, muxes, comparators, registers">Blocks</button>
+                <button data-level="gate" title="Individual logic gates and flip-flops">Gates</button>
+              </div>
+              <span class="hint" id="circHint"></span>
+              <div class="grow"></div>
+              <button class="mini" id="cFit" title="Fit to view">Fit</button>
+            </div>
+            <div class="cbox" id="cbox"><div class="cstage" id="cstage"></div></div>
+          </section>
+          <div class="lempty" id="lempty">
+            <p class="big">Press <kbd data-key="run"></kbd> to simulate</p>
+            <p>The app tests your module, then shows its truth table, its signals over time, and the circuit it turns into.</p>
+          </div>
+        </div>
+        <div class="tbar" id="tbar">
+          <button class="ibtn sm" id="tPrev" title="Previous change"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="ibtn sm" id="tNext" title="Next change"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          <input type="range" id="tSlider" min="0" max="100" step="any" value="0">
+          <span class="tlabel" id="tLabel">t = 0 ns</span>
+        </div>
+      </div>
+    </div>
+    <div class="hgrip" id="conGrip"></div>
+    <div class="console" id="console">
+      <div class="phead">
+        <span class="ptitle">Console</span>
+        <span class="csum" id="csum"></span>
+        <div class="grow"></div>
+        <button class="ibtn sm" id="clearCon" title="Clear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 18 18 6"/></svg></button>
+        <button class="ibtn sm" id="toggleCon" title="Hide console"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="clog" id="clog"></div>
+    </div>
+  </section>
+</div>
+
+<footer class="status">
+  <span id="stLeft">Ready</span>
+  <div class="grow"></div>
+  <span id="stSave"></span>
+  <span id="stCursor"></span>
+  <span id="stCompiler"></span>
+</footer>
+
+<!-- quick open -->
+<div class="overlay" id="palette" hidden>
+  <div class="dialog pal">
+    <input id="palInput" placeholder="Search files, or type a new name like alu.v" autocomplete="off" spellcheck="false">
+    <div class="pal-list" id="palList"></div>
+  </div>
+</div>
+
+<!-- settings -->
+<div class="overlay" id="settings" hidden>
+  <div class="dialog set">
+    <div class="set-head"><span>Settings</span><div class="grow"></div><button class="ibtn sm" id="closeSet" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="set-body">
+      <div class="row"><label>Theme</label><div class="swatches" id="swatches"></div></div>
+      <div class="row"><label for="codeFont">Code font</label><select id="codeFont"></select></div>
+      <div class="row"><label for="uiFont">Interface font</label><select id="uiFont"></select></div>
+      <div class="row"><label for="fontSize">Code size</label><div class="inline"><input type="range" id="fontSize" min="12" max="20" step="1"><span id="fontSizeVal"></span></div></div>
+      <div class="row"><label for="autosave">Save automatically</label><label class="switch"><input type="checkbox" id="autosave"><span class="track"></span></label></div>
+            <div class="row"><label>Verilog folder</label><div class="inline"><code id="wsPath"></code><button class="btn ghost" id="changeWs2">Change</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- guide -->
+<div class="overlay" id="help" hidden>
+  <div class="dialog guide">
+    <div class="set-head"><span>Guide</span><div class="grow"></div><button class="ibtn sm" id="closeHelp" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="guide-body" id="helpBody"></div>
+  </div>
+</div>
+
+<div class="menu" id="ctx" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="/vendor/codemirror.js"></script>
+<script src="/vendor/netlistsvg.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
