@@ -1,25 +1,25 @@
 # WireLume
 
-A small Verilog app for Windows and Mac. Write a module, press Ctrl+Enter (⌘↵ on a Mac), and see its truth table, waveforms and circuit.
+WireLume is a desktop app that shows what a Verilog module actually does. Write some code, press Ctrl+Enter (⌘↵ on a Mac), and you get the truth table, the waveforms and the circuit, with no testbench to write.
 
 ![WireLume](docs/screenshot.png)
 
 ## Install
 
-Download it from [Releases](../../releases). Yosys and Icarus Verilog are included.
+Get the latest version from [Releases](../../releases). Yosys and Icarus Verilog come with it, so there is nothing else to install.
 
-- **Windows 10/11**: run `WireLume-Setup.exe`. If Windows shows a warning, click **More info**, then **Run anyway**.
-- **macOS 11+**: open the `.dmg` for your Mac, drag WireLume into Applications, then run this once in Terminal:
+- **Windows 10/11**: run `WireLume-Setup.exe`. The app isn't signed, so Windows may show a warning. Click **More info**, then **Run anyway**.
+- **macOS 11+**: open the `.dmg` for your Mac and drag WireLume into Applications. The app isn't notarized by Apple, so run this once in Terminal before opening it:
 
   ```bash
   xattr -dr com.apple.quarantine /Applications/WireLume.app
   ```
 
-To check a download: `gh attestation verify <file> --repo minhhoang2007/wirelume`
+To verify a download, run `gh attestation verify <file> --repo minhhoang2007/wirelume`.
 
 ## Run from source
 
-With Python 3, Yosys and Icarus Verilog installed:
+You need Python 3, Yosys and Icarus Verilog.
 
 ```bash
 ./run.sh
